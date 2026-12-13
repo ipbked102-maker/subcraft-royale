@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SubCraft Royale | תת-ימי • מיינקראפט • פורטנייט</title>
-    <!-- Tailwind CSS for crisp modern Gaming HUD -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js r128 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Google Fonts: Rubik & Orbitron for futuristic gaming look -->
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -33,14 +30,6 @@
         .font-gaming {
             font-family: 'Orbitron', 'Rubik', sans-serif;
         }
-        /* Fortnite-style skewed HUD badges */
-        .skew-box {
-            transform: skewX(-10deg);
-        }
-        .unskew {
-            transform: skewX(10deg);
-        }
-        /* Underwater Helmet Vignette & Caustics Overlay */
         .visor-overlay {
             background: radial-gradient(circle at center, transparent 62%, rgba(0, 18, 38, 0.72) 100%);
             box-shadow: inset 0 0 70px rgba(0, 210, 255, 0.25);
@@ -71,13 +60,9 @@
 </head>
 <body class="text-white">
 
-    <!-- 3D WebGL Canvas Container -->
     <div id="game-container" class="fixed inset-0 w-full h-full z-0"></div>
-
-    <!-- Diver Helmet Visor Effect -->
     <div class="visor-overlay fixed inset-0 z-10"></div>
 
-    <!-- Center Crosshair -->
     <div id="crosshair" class="crosshair hidden">
         <svg viewBox="0 0 40 40" class="w-full h-full">
             <circle cx="20" cy="20" r="3" fill="#38bdf8" />
@@ -88,7 +73,6 @@
         </svg>
     </div>
 
-    <!-- Interactive Target Prompt (e.g., "[קליק שמאלי] כרה קריסטל טיטניום") -->
     <div id="interaction-prompt" class="fixed top-[56%] left-1/2 -translate-x-1/2 z-20 hidden pointer-events-none">
         <div class="bg-slate-900/85 border border-cyan-400/70 px-4 py-1.5 rounded-full text-sm font-semibold text-cyan-200 shadow-lg backdrop-blur-md flex items-center gap-2">
             <span id="prompt-icon">⛏️</span>
@@ -96,15 +80,10 @@
         </div>
     </div>
 
-    <!-- Floating Toast Notification -->
     <div id="toast-container" class="fixed top-24 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 pointer-events-none"></div>
 
-    <!-- MAIN HUD (Visible during active play) -->
     <div id="hud" class="fixed inset-0 z-20 pointer-events-none hidden flex flex-col justify-between p-4 sm:p-6">
-        
-        <!-- Top Bar: Subnautica Depth Gauge + Fortnite Royale Stats + Audio Toggle -->
         <div class="flex items-start justify-between w-full">
-            <!-- Top Right: Depth & Biome Sensor (Subnautica Style) -->
             <div class="flex flex-col gap-2">
                 <div class="bg-slate-950/75 border-r-4 border-cyan-400 backdrop-blur-md px-4 py-2 rounded-l-xl shadow-lg">
                     <div class="text-xs text-cyan-300 font-semibold tracking-wider">עומק צלילה</div>
@@ -116,7 +95,6 @@
                 </div>
             </div>
 
-            <!-- Top Center: Compass & Supply Drop Alert -->
             <div class="hidden md:flex flex-col items-center">
                 <div class="bg-slate-950/70 border border-slate-700/80 backdrop-blur-md px-6 py-1.5 rounded-full flex items-center gap-6 text-xs font-gaming tracking-widest text-slate-300">
                     <span>NW</span>
@@ -128,7 +106,6 @@
                 </div>
             </div>
 
-            <!-- Top Left: Score / Eliminations / Sound Control -->
             <div class="flex items-center gap-2 pointer-events-auto">
                 <div class="bg-slate-950/75 border border-purple-500/50 backdrop-blur-md px-3.5 py-2 rounded-xl text-center">
                     <div class="text-[10px] text-purple-300">ניקוד רויאל</div>
@@ -143,12 +120,8 @@
             </div>
         </div>
 
-        <!-- Bottom Bar: Fortnite Shield/Health + Subnautica O2 + Minecraft/Fortnite Inventory & Materials -->
         <div class="flex flex-col md:flex-row items-end justify-between w-full gap-4">
-            
-            <!-- Bottom Right: Vital Bars (O2, Shield, Health) -->
             <div class="w-full md:w-80 flex flex-col gap-2 bg-slate-950/75 border border-slate-800/90 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl">
-                <!-- Subnautica Oxygen Bar -->
                 <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                         <span class="text-cyan-300 flex items-center gap-1">🫧 חמצן (O₂)</span>
@@ -159,7 +132,6 @@
                     </div>
                 </div>
 
-                <!-- Fortnite Shield Bar -->
                 <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                         <span class="text-sky-400 flex items-center gap-1">🛡️ מגן אנרגיה</span>
@@ -170,7 +142,6 @@
                     </div>
                 </div>
 
-                <!-- Health Bar -->
                 <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                         <span class="text-emerald-400 flex items-center gap-1">❤️ חליפת צלילה</span>
@@ -182,7 +153,6 @@
                 </div>
             </div>
 
-            <!-- Bottom Center: Hotbar (Minecraft + Fortnite Tool/Build Switcher) -->
             <div class="flex items-center gap-2 sm:gap-3 bg-slate-950/80 border border-slate-700/80 backdrop-blur-md p-2 rounded-2xl shadow-2xl mx-auto pointer-events-auto">
                 <button data-slot="0" class="hotbar-slot active relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-cyan-500/25 border-2 border-cyan-400 flex flex-col items-center justify-center transition">
                     <span class="absolute top-1 right-1.5 text-[10px] font-gaming text-cyan-200">1</span>
@@ -206,7 +176,6 @@
                 </button>
             </div>
 
-            <!-- Bottom Left: Minecraft / Fortnite Resource Counters -->
             <div class="flex items-center gap-2 sm:gap-3 bg-slate-950/75 border border-slate-800/90 backdrop-blur-md p-3 rounded-2xl shadow-2xl">
                 <div class="flex flex-col items-center px-2.5 py-1 bg-amber-950/40 border border-amber-500/40 rounded-xl min-w-[64px]">
                     <span class="text-lg">🪸</span>
@@ -227,7 +196,6 @@
         </div>
     </div>
 
-    <!-- Mobile Touch Controls (Visible on touch devices during gameplay) -->
     <div id="mobile-controls" class="fixed inset-0 z-25 pointer-events-none hidden">
         <div class="absolute bottom-36 left-6 flex flex-col gap-3 pointer-events-auto">
             <button id="mob-action" class="w-16 h-16 rounded-full bg-cyan-500/80 border-2 border-white text-2xl shadow-lg active:scale-95">⚡</button>
@@ -243,14 +211,10 @@
         </div>
     </div>
 
-    <!-- START / PAUSE OVERLAY SCREEN -->
     <div id="menu-overlay" class="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="max-w-2xl w-full bg-gradient-to-b from-slate-900/95 to-slate-950/95 border border-cyan-500/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.25)] text-center relative overflow-hidden">
-            
-            <!-- Decorative Top Glow -->
             <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-cyan-500/20 blur-3xl pointer-events-none"></div>
 
-            <!-- Badges -->
             <div class="flex flex-wrap justify-center gap-2 mb-4">
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">🌊 SUBNAUTICA DEPTHS</span>
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">⛏️ MINECRAFT VOXELS</span>
@@ -264,7 +228,6 @@
                 צלול אל מעמקי האוקיינוס הזוהר, כרה בלוקים וקריסטלי טיטניום, בנה מבנים ורמפות הולוגרפיות בזמן אמת, פתח תיבות שלל והשמד רחפני-אויב תת-ימיים!
             </p>
 
-            <!-- Controls Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-right mb-6 bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
                 <div class="p-2 rounded-xl bg-slate-950/60">
                     <div class="text-cyan-400 font-bold text-xs mb-1">שחייה ותנועה</div>
@@ -288,7 +251,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button id="start-btn" class="glow-btn w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-lg tracking-wide transition transform hover:scale-105 cursor-pointer">
                     🚀 צלול והתחל לשחק
@@ -305,14 +267,6 @@
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * SUBCRAFT ROYALE - 3D UNDERWATER VOXEL & BATTLE ROYALE ENGINE
-         * Single-file Three.js implementation ready for GitHub Pages (index.html)
-         * ============================================================================
-         */
-
-        // --- 1. PROCEDURAL WEB AUDIO SYNTHESIZER (No external audio URLs needed) ---
         class SoundEngine {
             constructor() {
                 this.ctx = null;
@@ -371,7 +325,6 @@
         }
         const sfx = new SoundEngine();
 
-        // --- 2. PROCEDURAL PBR TEXTURE GENERATOR (Realistic Stylized Graphics) ---
         function createProceduralTexture(type) {
             const canvas = document.createElement('canvas');
             canvas.width = 256;
@@ -387,7 +340,6 @@
                     ctx.fillStyle = Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.14)' : 'rgba(6, 22, 38, 0.35)';
                     ctx.fillRect(x, y, 2, 2);
                 }
-                // Subtle caustics ripples
                 ctx.strokeStyle = 'rgba(125, 211, 252, 0.18)';
                 ctx.lineWidth = 3;
                 for (let i = 0; i < 14; i++) {
@@ -398,7 +350,6 @@
             } else if (type === 'voxel_stone') {
                 ctx.fillStyle = '#293548';
                 ctx.fillRect(0, 0, 256, 256);
-                // Pixel/voxel grid blocks
                 const step = 32;
                 for (let y = 0; y < 256; y += step) {
                     for (let x = 0; x < 256; x += step) {
@@ -431,7 +382,6 @@
                 ctx.strokeStyle = '#38bdf8';
                 ctx.lineWidth = 6;
                 ctx.strokeRect(4, 4, 248, 248);
-                // Honeycomb / Fortnite tech grid
                 ctx.lineWidth = 2;
                 ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
                 for (let i = 32; i < 256; i += 32) {
@@ -448,10 +398,9 @@
             return tex;
         }
 
-        // --- 3. GAME STATE & CONFIGURATION ---
         const state = {
             isPlaying: false,
-            activeSlot: 0, // 0: Pickaxe, 1: Wall, 2: Ramp, 3: Pulse Rifle
+            activeSlot: 0,
             buildRotation: 0,
             oxygen: 100,
             shield: 100,
@@ -472,10 +421,8 @@
             lastFireTime: 0
         };
 
-        // --- 4. THREE.JS SCENE, CAMERA, RENDERER & REALISTIC LIGHTING ---
         const container = document.getElementById('game-container');
         const scene = new THREE.Scene();
-        // Rich Subnautica deep turquoise volumetric fog
         const fogColor = new THREE.Color(0x042b44);
         scene.background = fogColor;
         scene.fog = new THREE.FogExp2(0x042b44, 0.0145);
@@ -492,7 +439,6 @@
         renderer.toneMappingExposure = 1.25;
         container.appendChild(renderer.domElement);
 
-        // Multi-layered Realistic Stylized Lighting (Fortnite vibrancy + Subnautica sun shafts)
         const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x082f49, 1.15);
         scene.add(hemiLight);
 
@@ -510,11 +456,9 @@
         sunLight.shadow.camera.bottom = -d;
         scene.add(sunLight);
 
-        // Player Headlamp PointLight
         const playerLight = new THREE.PointLight(0x67e8f9, 1.4, 28);
         scene.add(playerLight);
 
-        // Textures & Materials
         const sandTex = createProceduralTexture('sand');
         sandTex.repeat.set(36, 36);
         const stoneTex = createProceduralTexture('voxel_stone');
@@ -560,7 +504,6 @@
                 color: 0x38bdf8,
                 transparent: true,
                 opacity: 0.42,
-                wireframe: false,
                 side: THREE.DoubleSide
             }),
             blueprintInvalid: new THREE.MeshBasicMaterial({
@@ -571,7 +514,6 @@
             })
         };
 
-        // --- 5. WORLD BUILDING: OCEAN FLOOR, GOD RAYS, VOXELS, CHESTS & DRONES ---
         const mineableObjects = [];
         const solidColliders = [];
         const lootChests = [];
@@ -579,8 +521,9 @@
         const enemyDrones = [];
         const projectiles = [];
         const fishes = [];
+        const worldDynamicGroup = new THREE.Group();
+        scene.add(worldDynamicGroup);
 
-        // Ocean Floor with undulating dunes
         const floorGeo = new THREE.PlaneGeometry(240, 240, 64, 64);
         floorGeo.rotateX(-Math.PI / 2);
         const posAttr = floorGeo.attributes.position;
@@ -595,7 +538,10 @@
         seabed.receiveShadow = true;
         scene.add(seabed);
 
-        // Volumetric Sunbeams (God Rays from ocean surface)
+        function getFloorHeight(x, z) {
+            return Math.sin(x * 0.08) * 1.8 + Math.cos(z * 0.08) * 1.8;
+        }
+
         const rayGeo = new THREE.CylinderGeometry(1.5, 7, 75, 16, 1, true);
         const rayMat = new THREE.MeshBasicMaterial({
             color: 0x7dd3fc,
@@ -613,7 +559,6 @@
             scene.add(ray);
         }
 
-        // Helper to spawn Minecraft-style Voxel Clusters & Subnautica Glowing Flora
         const boxGeo = new THREE.BoxGeometry(2.5, 2.5, 2.5);
         function createVoxelBlock(x, y, z, resourceType) {
             let mat = materialsLib.voxelStone;
@@ -631,387 +576,462 @@
                 hp,
                 maxHp: hp
             };
-            scene.add(mesh);
+            worldDynamicGroup.add(mesh);
             mineableObjects.push(mesh);
             solidColliders.push(mesh);
             return mesh;
         }
 
-        // Generate Reef Formations
-        for (let c = 0; c < 34; c++) {
-            const cx = Math.round((Math.random() - 0.5) * 110 / 2.5) * 2.5;
-            const cz = Math.round((Math.random() - 0.5) * 110 / 2.5) * 2.5;
-            if (Math.hypot(cx, cz - 24) < 12) continue; // Keep spawn clear
+        function createLootChest(x, y, z) {
+            const group = new THREE.Group();
+            group.position.set(x, y, z);
 
-            const rType = Math.random() < 0.35 ? 'titanium' : (Math.random() < 0.55 ? 'coral' : 'stone');
-            const height = 1 + Math.floor(Math.random() * 4);
-            for (let h = 0; h < height; h++) {
-                createVoxelBlock(cx, 1.25 + h * 2.5, cz, rType);
-            }
-            // Add neighboring blocks
-            if (Math.random() > 0.4) {
-                createVoxelBlock(cx + 2.5, 1.25, cz, rType);
-            }
+            const baseMat = new THREE.MeshStandardMaterial({
+                color: 0xf59e0b,
+                emissive: 0xd97706,
+                emissiveIntensity: 0.35,
+                metalness: 0.65,
+                roughness: 0.25
+            });
+            const lidMat = new THREE.MeshStandardMaterial({
+                color: 0x38bdf8,
+                emissive: 0x0284c7,
+                emissiveIntensity: 0.4,
+                metalness: 0.7,
+                roughness: 0.2
+            });
+
+            const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, 1.5), baseMat);
+            base.position.y = 0.65;
+            base.castShadow = true;
+
+            const lid = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.55, 1.6), lidMat);
+            lid.position.y = 1.55;
+            lid.castShadow = true;
+
+            const beacon = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.12, 0.12, 18, 8),
+                new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.22 })
+            );
+            beacon.position.y = 9.5;
+
+            group.add(base, lid, beacon);
+            group.traverse(child => {
+                child.userData = { type: 'chest', parentGroup: group, opened: false };
+                if (child.isMesh && child !== beacon) {
+                    mineableObjects.push(child);
+                }
+            });
+
+            worldDynamicGroup.add(group);
+            lootChests.push(group);
         }
 
-        // Subnautica Thermal Oxygen Geysers (Replenish O2 when swimming close)
-        for (let i = 0; i < 8; i++) {
-            const vx = (Math.random() - 0.5) * 95;
-            const vz = (Math.random() - 0.5) * 95;
-            const ventGroup = new THREE.Group();
-            ventGroup.position.set(vx, 0.5, vz);
-
-            const base = new THREE.Mesh(
-                new THREE.CylinderGeometry(1.2, 2.2, 1.6, 8),
-                materialsLib.voxelStone
-            );
-            const core = new THREE.Mesh(
-                new THREE.SphereGeometry(0.9, 12, 12),
-                new THREE.MeshBasicMaterial({ color: 0x00f2fe })
-            );
-            core.position.y = 0.8;
-            const light = new THREE.PointLight(0x00f2fe, 1.8, 14);
-            light.position.y = 2;
-
-            ventGroup.add(base, core, light);
-            scene.add(ventGroup);
-            oxygenVents.push(ventGroup);
+        function createOxygenBubble(x, y, z) {
+            const geo = new THREE.SphereGeometry(1.15, 16, 16);
+            const mat = new THREE.MeshStandardMaterial({
+                color: 0x67e8f9,
+                emissive: 0x06b6d4,
+                emissiveIntensity: 0.65,
+                transparent: true,
+                opacity: 0.72,
+                roughness: 0.1
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(x, y, z);
+            mesh.userData = { baseY: y, phase: Math.random() * Math.PI * 2 };
+            worldDynamicGroup.add(mesh);
+            oxygenVents.push(mesh);
         }
 
-        // Fortnite Supply Drop Loot Chests Underwater
-        function spawnLootChest(x, y, z) {
+        function createEnemyDrone(x, y, z) {
             const group = new THREE.Group();
             group.position.set(x, y, z);
 
             const body = new THREE.Mesh(
-                new THREE.BoxGeometry(2.2, 1.4, 1.5),
+                new THREE.OctahedronGeometry(1.4, 1),
                 new THREE.MeshStandardMaterial({
-                    color: 0xf59e0b,
-                    emissive: 0xd97706,
+                    color: 0x1e293b,
+                    emissive: 0xef4444,
                     emissiveIntensity: 0.45,
-                    metalness: 0.7,
+                    metalness: 0.8,
                     roughness: 0.25
                 })
             );
-            const trim = new THREE.Mesh(
-                new THREE.BoxGeometry(2.3, 0.3, 1.6),
-                new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
-            );
-            trim.position.y = 0.35;
-
-            // Beacon beam
-            const beam = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.25, 0.8, 22, 12, 1, true),
-                new THREE.MeshBasicMaterial({
-                    color: 0xfbbf24,
-                    transparent: true,
-                    opacity: 0.22,
-                    side: THREE.DoubleSide,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false
-                })
-            );
-            beam.position.y = 11;
-
-            group.add(body, trim, beam);
-            group.userData = { type: 'chest', opened: false };
-            scene.add(group);
-            lootChests.push(group);
-            mineableObjects.push(body);
-            body.parentChest = group;
-        }
-
-        for (let i = 0; i < 7; i++) {
-            spawnLootChest((Math.random() - 0.5) * 90, 2.2, (Math.random() - 0.5) * 90);
-        }
-
-        // Enemy Patrol Drones (Fortnite Battle Royale combat targets)
-        function spawnDrone(x, y, z) {
-            const drone = new THREE.Group();
-            drone.position.set(x, y, z);
-
-            const hull = new THREE.Mesh(
-                new THREE.OctahedronGeometry(1.3, 1),
-                new THREE.MeshStandardMaterial({
-                    color: 0x1e293b,
-                    metalness: 0.8,
-                    roughness: 0.2
-                })
-            );
-            const eye = new THREE.Mesh(
+            const core = new THREE.Mesh(
                 new THREE.SphereGeometry(0.55, 12, 12),
-                new THREE.MeshBasicMaterial({ color: 0xf43f5e })
+                new THREE.MeshBasicMaterial({ color: 0xff3b3b })
             );
-            eye.position.z = 1.05;
+            core.position.z = 0.9;
 
-            const ring = new THREE.Mesh(
-                new THREE.TorusGeometry(1.8, 0.1, 8, 24),
-                new THREE.MeshBasicMaterial({ color: 0xf43f5e })
-            );
-            ring.rotation.x = Math.PI / 2;
-
-            drone.add(hull, eye, ring);
-            drone.userData = {
+            group.add(body, core);
+            group.userData = {
+                type: 'drone',
                 hp: 60,
-                origin: new THREE.Vector3(x, y, z),
                 phase: Math.random() * Math.PI * 2,
-                cooldown: 2 + Math.random() * 2
+                lastShot: 0
             };
-            scene.add(drone);
-            enemyDrones.push(drone);
-        }
-
-        for (let i = 0; i < 5; i++) {
-            spawnDrone((Math.random() - 0.5) * 80, 10 + Math.random() * 10, (Math.random() - 0.5) * 80);
-        }
-
-        // Ambient Swimming Bioluminescent Fish School
-        const fishGeo = new THREE.ConeGeometry(0.28, 1.1, 5);
-        fishGeo.rotateX(Math.PI / 2);
-        for (let i = 0; i < 45; i++) {
-            const fishMat = new THREE.MeshBasicMaterial({
-                color: i % 2 === 0 ? 0x22d3ee : 0xa855f7
+            group.traverse(child => {
+                child.userData.droneRoot = group;
+                if (child.isMesh) {
+                    mineableObjects.push(child);
+                }
             });
-            const fish = new THREE.Mesh(fishGeo, fishMat);
-            fish.position.set(
-                (Math.random() - 0.5) * 110,
-                3 + Math.random() * 24,
-                (Math.random() - 0.5) * 110
-            );
-            fish.userData = {
-                speed: 2.5 + Math.random() * 3,
-                angle: Math.random() * Math.PI * 2,
-                turnSpeed: (Math.random() - 0.5) * 0.8
-            };
-            scene.add(fish);
-            fishes.push(fish);
+            worldDynamicGroup.add(group);
+            enemyDrones.push(group);
         }
 
-        // Underwater Plankton & Rising Bubbles Particle System
-        const bubbleCount = 450;
-        const bubbleGeo = new THREE.BufferGeometry();
-        const bubblePositions = new Float32Array(bubbleCount * 3);
-        for (let i = 0; i < bubbleCount; i++) {
-            bubblePositions[i * 3] = (Math.random() - 0.5) * 130;
-            bubblePositions[i * 3 + 1] = Math.random() * 45;
-            bubblePositions[i * 3 + 2] = (Math.random() - 0.5) * 130;
+        function spawnFishSchool() {
+            const fishGeo = new THREE.ConeGeometry(0.35, 1.3, 6);
+            fishGeo.rotateZ(Math.PI / 2);
+            const fishMat = new THREE.MeshStandardMaterial({
+                color: 0xfb923c,
+                emissive: 0xea580c,
+                emissiveIntensity: 0.25
+            });
+            for (let i = 0; i < 24; i++) {
+                const f = new THREE.Mesh(fishGeo, fishMat);
+                f.position.set(
+                    (Math.random() - 0.5) * 90,
+                    6 + Math.random() * 24,
+                    (Math.random() - 0.5) * 90
+                );
+                f.userData = {
+                    speed: 3 + Math.random() * 4,
+                    radius: 8 + Math.random() * 16,
+                    angle: Math.random() * Math.PI * 2,
+                    centerX: f.position.x,
+                    centerZ: f.position.z
+                };
+                scene.add(f);
+                fishes.push(f);
+            }
         }
-        bubbleGeo.setAttribute('position', new THREE.BufferAttribute(bubblePositions, 3));
-        const bubbleMat = new THREE.PointsMaterial({
-            color: 0xbae6fd,
-            size: 0.35,
-            transparent: true,
-            opacity: 0.65
-        });
-        const bubbleSystem = new THREE.Points(bubbleGeo, bubbleMat);
-        scene.add(bubbleSystem);
+        spawnFishSchool();
 
-        // --- 6. FIRST-PERSON VIEWMODEL TOOL & FORTNITE HOLOGRAM BLUEPRINT ---
-        const toolGroup = new THREE.Group();
-        camera.add(toolGroup);
-        scene.add(camera);
+        function populateWorld() {
+            while (worldDynamicGroup.children.length > 0) {
+                worldDynamicGroup.remove(worldDynamicGroup.children[0]);
+            }
+            mineableObjects.length = 0;
+            solidColliders.length = 0;
+            lootChests.length = 0;
+            oxygenVents.length = 0;
+            enemyDrones.length = 0;
 
-        // Sleek Futuristic Mining/Pulse Tool in right hand
-        const toolBody = new THREE.Mesh(
-            new THREE.BoxGeometry(0.18, 0.22, 0.75),
-            new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.8, roughness: 0.2 })
-        );
-        const toolCore = new THREE.Mesh(
-            new THREE.BoxGeometry(0.2, 0.08, 0.55),
-            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
-        );
-        toolCore.position.y = 0.09;
-        toolGroup.add(toolBody, toolCore);
-        toolGroup.position.set(0.45, -0.38, -0.75);
+            const types = ['stone', 'coral', 'titanium'];
+            for (let c = 0; c < 26; c++) {
+                const cx = Math.round(((Math.random() - 0.5) * 110) / 2.5) * 2.5;
+                const cz = Math.round(((Math.random() - 0.5) * 110) / 2.5) * 2.5;
+                const groundY = getFloorHeight(cx, cz);
+                const rType = types[c % types.length];
+                const height = 1 + Math.floor(Math.random() * 3);
 
-        // Fortnite Building Blueprint Preview Mesh
-        const wallGeo = new THREE.BoxGeometry(4, 3.5, 0.35);
-        const rampGeo = new THREE.BoxGeometry(4, 0.35, 4.8);
+                for (let h = 0; h < height; h++) {
+                    createVoxelBlock(cx, groundY + 1.25 + h * 2.5, cz, rType);
+                }
+                if (Math.random() > 0.45) {
+                    createVoxelBlock(cx + 2.5, groundY + 1.25, cz, rType);
+                }
+            }
+
+            for (let i = 0; i < 9; i++) {
+                const x = (Math.random() - 0.5) * 85;
+                const z = (Math.random() - 0.5) * 85;
+                createLootChest(x, getFloorHeight(x, z), z);
+            }
+
+            for (let i = 0; i < 18; i++) {
+                const x = (Math.random() - 0.5) * 95;
+                const z = (Math.random() - 0.5) * 95;
+                const y = getFloorHeight(x, z) + 3 + Math.random() * 10;
+                createOxygenBubble(x, y, z);
+            }
+
+            for (let i = 0; i < 6; i++) {
+                const x = (Math.random() - 0.5) * 75;
+                const z = (Math.random() - 0.5) * 75;
+                createEnemyDrone(x, 10 + Math.random() * 10, z);
+            }
+        }
+        populateWorld();
+
+        const wallGeo = new THREE.BoxGeometry(5, 4, 0.45);
+        const rampGeo = new THREE.BoxGeometry(5, 0.45, 5.5);
         const blueprintMesh = new THREE.Mesh(wallGeo, materialsLib.blueprintValid);
         blueprintMesh.visible = false;
         scene.add(blueprintMesh);
 
-        // --- 7. HUD & INTERACTION HELPERS ---
-        const toastContainer = document.getElementById('toast-container');
-        function showToast(text, colorClass = 'border-cyan-400 text-cyan-200') {
-            const el = document.createElement('div');
-            el.className = `bg-slate-950/85 border ${colorClass} px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md transition-all duration-300`;
-            el.textContent = text;
-            toastContainer.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-10px)';
-                setTimeout(() => el.remove(), 300);
-            }, 1900);
+        function updateBlueprintGeometry() {
+            if (state.activeSlot === 1) {
+                blueprintMesh.geometry = wallGeo;
+            } else if (state.activeSlot === 2) {
+                blueprintMesh.geometry = rampGeo;
+            }
         }
 
-        function updateHUD() {
-            document.getElementById('o2-bar').style.width = `${Math.max(0, state.oxygen)}%`;
-            document.getElementById('o2-text').textContent = `${Math.ceil(state.oxygen)}%`;
-            document.getElementById('shield-bar').style.width = `${Math.max(0, state.shield)}%`;
-            document.getElementById('shield-text').textContent = Math.ceil(state.shield);
-            document.getElementById('hp-bar').style.width = `${Math.max(0, state.hp)}%`;
-            document.getElementById('hp-text').textContent = Math.ceil(state.hp);
-            document.getElementById('score-value').textContent = state.score;
+        function computeBuildTransform() {
+            const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(0, state.player.yaw, 0));
+            const rawTarget = state.player.pos.clone().addScaledVector(dir, 6.5);
+            const snap = 4.5;
+            const gx = Math.round(rawTarget.x / snap) * snap;
+            const gy = Math.max(getFloorHeight(gx, rawTarget.z) + 1.5, Math.round(rawTarget.y / 3.5) * 3.5);
+            const gz = Math.round(rawTarget.z / snap) * snap;
 
-            document.getElementById('mat-coral').textContent = state.materials.coral;
-            document.getElementById('mat-stone').textContent = state.materials.stone;
-            document.getElementById('mat-titanium').textContent = state.materials.titanium;
+            const rotY = state.player.yaw + state.buildRotation;
+            const tiltX = state.activeSlot === 2 ? -0.58 : 0;
 
-            // Depth calculation (surface is y=55, seafloor is y=0)
-            const depth = Math.max(1, Math.round(58 - state.player.pos.y));
-            document.getElementById('depth-value').textContent = depth;
+            return { pos: new THREE.Vector3(gx, gy, gz), rotY, tiltX };
+        }
 
-            // Slot highlighting
+        function placeFortniteBuild() {
+            const cost = 10;
+            const matKey = state.materials.titanium >= cost ? 'titanium' : (state.materials.stone >= cost ? 'stone' : (state.materials.coral >= cost ? 'coral' : null));
+            if (!matKey) {
+                showToast('אין מספיק משאבים לבנייה! כרה בלוקים או פתח תיבות.', 'rose');
+                return;
+            }
+
+            const { pos, rotY, tiltX } = computeBuildTransform();
+            const isRamp = state.activeSlot === 2;
+            const geo = isRamp ? rampGeo.clone() : wallGeo.clone();
+            const builtMat = materialsLib.builtEnergy.clone();
+            if (matKey === 'titanium') builtMat.color.setHex(0x22d3ee);
+            if (matKey === 'coral') builtMat.color.setHex(0xf472b6);
+
+            const mesh = new THREE.Mesh(geo, builtMat);
+            mesh.position.copy(pos);
+            mesh.rotation.order = 'YXZ';
+            mesh.rotation.y = rotY;
+            mesh.rotation.x = tiltX;
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+
+            worldDynamicGroup.add(mesh);
+            solidColliders.push(mesh);
+
+            state.materials[matKey] -= cost;
+            state.score += 15;
+            sfx.playBuild();
+            updateHUD();
+        }
+
+        const viewModelGroup = new THREE.Group();
+        camera.add(viewModelGroup);
+        scene.add(camera);
+
+        const pickaxeMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.14, 0.14, 0.9),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.4, metalness: 0.8, roughness: 0.2 })
+        );
+        pickaxeMesh.position.set(0.45, -0.35, -0.65);
+
+        const rifleMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.18, 0.22, 0.85),
+            new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.45, metalness: 0.75, roughness: 0.25 })
+        );
+        rifleMesh.position.set(0.45, -0.35, -0.65);
+        rifleMesh.visible = false;
+
+        viewModelGroup.add(pickaxeMesh, rifleMesh);
+
+        let swingAnim = 0;
+        function triggerSwing() {
+            swingAnim = 1.0;
+            const crosshair = document.getElementById('crosshair');
+            crosshair.classList.add('hit');
+            setTimeout(() => crosshair.classList.remove('hit'), 110);
+        }
+
+        function firePulseProjectile() {
+            const now = performance.now();
+            if (now - state.lastFireTime < 180) return;
+            state.lastFireTime = now;
+
+            triggerSwing();
+            sfx.playLaser();
+
+            const dir = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation).normalize();
+            const bolt = new THREE.Mesh(
+                new THREE.SphereGeometry(0.22, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0xe879f9 })
+            );
+            bolt.position.copy(state.player.pos).addScaledVector(dir, 1.2);
+            bolt.userData = { vel: dir.multiplyScalar(78), life: 1.6 };
+            scene.add(bolt);
+            projectiles.push(bolt);
+        }
+
+        const raycaster = new THREE.Raycaster();
+        const promptEl = document.getElementById('interaction-prompt');
+        const promptIcon = document.getElementById('prompt-icon');
+        const promptText = document.getElementById('prompt-text');
+
+        function handlePrimaryAction() {
+            if (!state.isPlaying) return;
+            sfx.init();
+
+            if (state.activeSlot === 1 || state.activeSlot === 2) {
+                placeFortniteBuild();
+                return;
+            }
+
+            if (state.activeSlot === 3) {
+                firePulseProjectile();
+                return;
+            }
+
+            triggerSwing();
+            raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+            const hits = raycaster.intersectObjects(mineableObjects, false);
+
+            if (hits.length > 0 && hits[0].distance <= 9.5) {
+                const hitObj = hits[0].object;
+
+                if (hitObj.userData.type === 'chest' && !hitObj.userData.opened) {
+                    hitObj.userData.opened = true;
+                    const group = hitObj.userData.parentGroup;
+                    group.children[1].rotation.x = -0.9;
+                    group.children[1].position.y += 0.35;
+                    if (group.children[2]) group.remove(group.children[2]);
+
+                    const bonusCoral = 25 + Math.floor(Math.random() * 20);
+                    const bonusStone = 25 + Math.floor(Math.random() * 20);
+                    const bonusTitanium = 15 + Math.floor(Math.random() * 15);
+
+                    state.materials.coral += bonusCoral;
+                    state.materials.stone += bonusStone;
+                    state.materials.titanium += bonusTitanium;
+                    state.shield = Math.min(100, state.shield + 35);
+                    state.oxygen = Math.min(100, state.oxygen + 30);
+                    state.score += 120;
+
+                    sfx.playChest();
+                    showToast(`📦 תיבת שלל נפתחה! +${bonusTitanium} טיטניום, +${bonusStone} בזלת, +${bonusCoral} אלמוג`, 'amber');
+                    updateHUD();
+                    return;
+                }
+
+                if (hitObj.userData.droneRoot) {
+                    const drone = hitObj.userData.droneRoot;
+                    drone.userData.hp -= 25;
+                    sfx.playHit();
+                    if (drone.userData.hp <= 0) {
+                        worldDynamicGroup.remove(drone);
+                        const idx = enemyDrones.indexOf(drone);
+                        if (idx > -1) enemyDrones.splice(idx, 1);
+                        state.score += 200;
+                        state.materials.titanium += 20;
+                        showToast('⚡ רחפן-אויב הושמד! +200 ניקוד ו-+20 טיטניום', 'purple');
+                        updateHUD();
+                    } else {
+                        showToast(`🎯 פגיעה ברחפן (${drone.userData.hp} HP נותרו)`, 'sky');
+                    }
+                    return;
+                }
+
+                if (hitObj.userData.type === 'voxel') {
+                    hitObj.userData.hp -= 1;
+                    sfx.playMine();
+                    hitObj.scale.setScalar(0.86);
+                    setTimeout(() => { if (hitObj) hitObj.scale.setScalar(1); }, 90);
+
+                    if (hitObj.userData.hp <= 0) {
+                        const rType = hitObj.userData.resourceType;
+                        const gained = 12 + Math.floor(Math.random() * 10);
+                        state.materials[rType] += gained;
+                        state.score += 25;
+
+                        worldDynamicGroup.remove(hitObj);
+                        const mIdx = mineableObjects.indexOf(hitObj);
+                        if (mIdx > -1) mineableObjects.splice(mIdx, 1);
+                        const cIdx = solidColliders.indexOf(hitObj);
+                        if (cIdx > -1) solidColliders.splice(cIdx, 1);
+
+                        const labelMap = { coral: 'אלמוג-עץ', stone: 'בזלת', titanium: 'טיטניום' };
+                        showToast(`⛏️ נכרה +${gained} ${labelMap[rType]}!`, 'cyan');
+                        updateHUD();
+                    }
+                }
+            }
+        }
+
+        function setActiveSlot(slotIndex) {
+            state.activeSlot = slotIndex;
             document.querySelectorAll('.hotbar-slot').forEach((btn, idx) => {
-                if (idx === state.activeSlot) {
-                    btn.classList.add('bg-cyan-500/25', 'border-2', 'border-cyan-400', 'scale-105');
+                if (idx === slotIndex) {
+                    btn.classList.add('active', 'bg-cyan-500/25', 'border-2', 'border-cyan-400');
                     btn.classList.remove('bg-slate-900/90', 'border', 'border-slate-700');
                 } else {
-                    btn.classList.remove('bg-cyan-500/25', 'border-2', 'border-cyan-400', 'scale-105');
+                    btn.classList.remove('active', 'bg-cyan-500/25', 'border-2', 'border-cyan-400');
                     btn.classList.add('bg-slate-900/90', 'border', 'border-slate-700');
                 }
             });
 
-            // Tool color change based on slot
-            const slotColors = [0x38bdf8, 0xa855f7, 0xf59e0b, 0xf43f5e];
-            toolCore.material.color.setHex(slotColors[state.activeSlot]);
-        }
+            pickaxeMesh.visible = (slotIndex === 0 || slotIndex === 1 || slotIndex === 2);
+            rifleMesh.visible = (slotIndex === 3);
 
-        function switchSlot(slotIndex) {
-            state.activeSlot = slotIndex;
-            if (slotIndex === 1) {
-                blueprintMesh.geometry = wallGeo;
-                blueprintMesh.visible = true;
-            } else if (slotIndex === 2) {
-                blueprintMesh.geometry = rampGeo;
-                blueprintMesh.visible = true;
+            if (slotIndex === 1 || slotIndex === 2) {
+                updateBlueprintGeometry();
+                blueprintMesh.visible = state.isPlaying;
             } else {
                 blueprintMesh.visible = false;
             }
-            updateHUD();
         }
 
-        // --- 8. PRIMARY PLAYER ACTION (MINE / BUILD / SHOOT) ---
-        const raycaster = new THREE.Raycaster();
-        let toolSwing = 0;
-
-        function triggerPrimaryAction() {
-            if (!state.isPlaying) return;
-            toolSwing = 1.0;
-
-            // SLOT 0: MINECRAFT / SUBNAUTICA LASER PICKAXE
-            if (state.activeSlot === 0) {
-                raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-                const hits = raycaster.intersectObjects(mineableObjects, false);
-                if (hits.length > 0 && hits[0].distance <= 11) {
-                    const hitObj = hits[0].object;
-                    sfx.playMine();
-
-                    // Pulse crosshair
-                    const ch = document.getElementById('crosshair');
-                    ch.classList.add('hit');
-                    setTimeout(() => ch.classList.remove('hit'), 120);
-
-                    // Check if Supply Drop Chest
-                    if (hitObj.parentChest && !hitObj.parentChest.userData.opened) {
-                        hitObj.parentChest.userData.opened = true;
-                        sfx.playChest();
-                        state.materials.coral += 30;
-                        state.materials.stone += 30;
-                        state.materials.titanium += 20;
-                        state.shield = Math.min(100, state.shield + 50);
-                        state.oxygen = Math.min(100, state.oxygen + 40);
-                        state.score += 250;
-                        hitObj.parentChest.scale.set(0.85, 0.65, 0.85);
-                        showToast('📦 תיבת שלל נפתחה! +30 משאבים +50 מגן!', 'border-amber-400 text-amber-200');
-                        updateHUD();
-                        return;
-                    }
-
-                    // Voxel Block Mining
-                    if (hitObj.userData && hitObj.userData.type === 'voxel') {
-                        hitObj.userData.hp -= 1;
-                        hitObj.scale.multiplyScalar(0.88);
-                        if (hitObj.userData.hp <= 0) {
-                            const rType = hitObj.userData.resourceType;
-                            scene.remove(hitObj);
-                            const mIdx = mineableObjects.indexOf(hitObj);
-                            if (mIdx > -1) mineableObjects.splice(mIdx, 1);
-                            const cIdx = solidColliders.indexOf(hitObj);
-                            if (cIdx > -1) solidColliders.splice(cIdx, 1);
-
-                            if (rType === 'titanium') {
-                                state.materials.titanium += 15;
-                                state.score += 100;
-                                showToast('💎 +15 טיטניום קריסטלי!', 'border-cyan-400 text-cyan-200');
-                            } else if (rType === 'coral') {
-                                state.materials.coral += 20;
-                                state.score += 50;
-                                showToast('🪸 +20 אלמוג-עץ!', 'border-rose-400 text-rose-200');
-                            } else {
-                                state.materials.stone += 20;
-                                state.score += 50;
-                                showToast('🪨 +20 אבן בזלת!', 'border-slate-300 text-white');
-                            }
-                            updateHUD();
-                        }
-                    }
-                }
-            }
-
-            // SLOT 1 & 2: FORTNITE HOLOGRAPHIC STRUCTURE BUILDING
-            else if (state.activeSlot === 1 || state.activeSlot === 2) {
-                const cost = 10;
-                if (state.materials.coral >= cost) {
-                    state.materials.coral -= cost;
-                } else if (state.materials.stone >= cost) {
-                    state.materials.stone -= cost;
-                } else if (state.materials.titanium >= cost) {
-                    state.materials.titanium -= cost;
-                } else {
-                    showToast('⚠️ אין מספיק חומרי בנייה! כרה בלוקים באוקיינוס', 'border-red-400 text-red-200');
-                    return;
-                }
-
-                sfx.playBuild();
-                const builtMesh = new THREE.Mesh(blueprintMesh.geometry.clone(), materialsLib.builtEnergy);
-                builtMesh.position.copy(blueprintMesh.position);
-                builtMesh.rotation.copy(blueprintMesh.rotation);
-                builtMesh.castShadow = true;
-                builtMesh.receiveShadow = true;
-                builtMesh.userData = { type: 'voxel', resourceType: 'stone', hp: 3 };
-                scene.add(builtMesh);
-                solidColliders.push(builtMesh);
-                mineableObjects.push(builtMesh);
-
-                state.score += 35;
-                updateHUD();
-            }
-
-            // SLOT 3: PULSE HARPOON BLASTER
-            else if (state.activeSlot === 3) {
-                const now = performance.now();
-                if (now - state.lastFireTime < 220) return;
-                state.lastFireTime = now;
-
-                sfx.playLaser();
-                const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
-                const bolt = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.24, 8, 8),
-                    new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
-                );
-                bolt.position.copy(camera.position).addScaledVector(dir, 1.2);
-                bolt.userData = { vel: dir.multiplyScalar(55), life: 1.8, isPlayer: true };
-                scene.add(bolt);
-                projectiles.push(bolt);
-            }
+        function showToast(message, color = 'cyan') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                cyan: 'bg-cyan-950/90 border-cyan-400 text-cyan-200',
+                amber: 'bg-amber-950/90 border-amber-400 text-amber-200',
+                purple: 'bg-purple-950/90 border-purple-400 text-purple-200',
+                rose: 'bg-rose-950/90 border-rose-400 text-rose-200',
+                sky: 'bg-sky-950/90 border-sky-400 text-sky-200'
+            };
+            const el = document.createElement('div');
+            el.className = `px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md transition-opacity duration-500 ${colors[color] || colors.cyan}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 500);
+            }, 2200);
         }
 
-        // --- 9. CONTROLS & POINTER LOCK SETUP ---
+        function updateHUD() {
+            const depthMeters = Math.max(2, Math.round(45 - state.player.pos.y));
+            document.getElementById('depth-value').textContent = depthMeters;
+
+            const biomeEl = document.getElementById('biome-label');
+            if (depthMeters < 22) {
+                biomeEl.textContent = 'שונית השמש העליונה';
+            } else if (depthMeters < 36) {
+                biomeEl.textContent = 'שונית הקריסטלים הזוהרים';
+            } else {
+                biomeEl.textContent = 'מצולות הבזלת והטיטניום';
+            }
+
+            document.getElementById('score-value').textContent = state.score;
+            document.getElementById('mat-coral').textContent = state.materials.coral;
+            document.getElementById('mat-stone').textContent = state.materials.stone;
+            document.getElementById('mat-titanium').textContent = state.materials.titanium;
+
+            const o2 = Math.max(0, Math.round(state.oxygen));
+            document.getElementById('o2-text').textContent = `${o2}%`;
+            document.getElementById('o2-bar').style.width = `${o2}%`;
+
+            const sh = Math.max(0, Math.round(state.shield));
+            document.getElementById('shield-text').textContent = sh;
+            document.getElementById('shield-bar').style.width = `${sh}%`;
+
+            const hp = Math.max(0, Math.round(state.hp));
+            document.getElementById('hp-text').textContent = hp;
+            document.getElementById('hp-bar').style.width = `${hp}%`;
+        }
+
         const menuOverlay = document.getElementById('menu-overlay');
-        const hud = document.getElementById('hud');
-        const crosshair = document.getElementById('crosshair');
+        const hudEl = document.getElementById('hud');
+        const crosshairEl = document.getElementById('crosshair');
         const startBtn = document.getElementById('start-btn');
         const resetBtn = document.getElementById('reset-btn');
         const pauseBtn = document.getElementById('pause-btn');
@@ -1021,224 +1041,280 @@
             sfx.init();
             state.isPlaying = true;
             menuOverlay.classList.add('hidden');
-            hud.classList.remove('hidden');
-            crosshair.classList.remove('hidden');
-            startBtn.textContent = '▶️ המשך בצלילה';
             resetBtn.classList.remove('hidden');
-
+            hudEl.classList.remove('hidden');
+            crosshairEl.classList.remove('hidden');
             if ('ontouchstart' in window) {
                 document.getElementById('mobile-controls').classList.remove('hidden');
-            } else {
-                try {
-                    renderer.domElement.requestPointerLock();
-                } catch (e) {}
+            }
+            if (renderer.domElement.requestPointerLock) {
+                try { renderer.domElement.requestPointerLock(); } catch (e) {}
             }
             updateHUD();
         }
 
         function pauseGame() {
             state.isPlaying = false;
+            blueprintMesh.visible = false;
+            promptEl.classList.add('hidden');
             menuOverlay.classList.remove('hidden');
-            crosshair.classList.add('hidden');
-            if (document.pointerLockElement) {
-                document.exitPointerLock();
+            crosshairEl.classList.add('hidden');
+            if (document.exitPointerLock) {
+                try { document.exitPointerLock(); } catch (e) {}
             }
         }
 
         startBtn.addEventListener('click', startGame);
         pauseBtn.addEventListener('click', pauseGame);
-        resetBtn.addEventListener('click', () => window.location.reload());
+        resetBtn.addEventListener('click', () => {
+            state.player.pos.set(0, 14, 24);
+            state.player.vel.set(0, 0, 0);
+            state.oxygen = 100;
+            state.shield = 100;
+            state.hp = 100;
+            state.score = 0;
+            state.materials = { coral: 60, stone: 40, titanium: 20 };
+            populateWorld();
+            showToast('🌊 עולם תת-ימי חדש נוצר בהצלחה!', 'cyan');
+            startGame();
+        });
 
         muteBtn.addEventListener('click', () => {
+            sfx.init();
             const isMuted = sfx.toggleMute();
             muteBtn.textContent = isMuted ? '🔇' : '🔊';
         });
 
-        document.addEventListener('pointerlockchange', () => {
-            if (!document.pointerLockElement && state.isPlaying && !('ontouchstart' in window)) {
+        document.querySelectorAll('.hotbar-slot').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setActiveSlot(parseInt(btn.dataset.slot, 10));
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            state.keys[e.code] = true;
+            if (e.code === 'Digit1') setActiveSlot(0);
+            if (e.code === 'Digit2') setActiveSlot(1);
+            if (e.code === 'Digit3') setActiveSlot(2);
+            if (e.code === 'Digit4') setActiveSlot(3);
+            if (e.code === 'KeyR' && state.isPlaying) {
+                state.buildRotation += Math.PI / 2;
+                showToast('🔄 כיוון הבנייה סובב', 'sky');
+            }
+            if (e.code === 'Escape' && state.isPlaying) {
                 pauseGame();
             }
         });
 
-        // Mouse Look
-        document.addEventListener('mousemove', (e) => {
-            if (!state.isPlaying) return;
-            if (document.pointerLockElement === renderer.domElement || e.buttons === 1) {
-                state.player.yaw -= e.movementX * 0.0022;
-                state.player.pitch -= e.movementY * 0.0022;
-                state.player.pitch = Math.max(-Math.PI / 2.1, Math.min(Math.PI / 2.1, state.player.pitch));
-            }
-        });
-
-        // Mouse Clicks
-        window.addEventListener('mousedown', (e) => {
-            if (!state.isPlaying) return;
-            if (e.target.closest('button')) return;
-            if (!document.pointerLockElement && !('ontouchstart' in window)) {
-                try { renderer.domElement.requestPointerLock(); } catch (err) {}
-            }
-            if (e.button === 0) triggerPrimaryAction();
-            if (e.button === 2) {
-                state.buildRotation += Math.PI / 2;
-            }
-        });
-        window.addEventListener('contextmenu', (e) => e.preventDefault());
-
-        // Keyboard Input
-        window.addEventListener('keydown', (e) => {
-            state.keys[e.code] = true;
-            if (e.code === 'Digit1') switchSlot(0);
-            if (e.code === 'Digit2') switchSlot(1);
-            if (e.code === 'Digit3') switchSlot(2);
-            if (e.code === 'Digit4') switchSlot(3);
-            if (e.code === 'KeyR') state.buildRotation += Math.PI / 2;
-            if (e.code === 'KeyQ') switchSlot((state.activeSlot + 1) % 4);
-        });
         window.addEventListener('keyup', (e) => {
             state.keys[e.code] = false;
         });
 
-        // Hotbar click handlers
-        document.querySelectorAll('.hotbar-slot').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                switchSlot(parseInt(btn.dataset.slot, 10));
-            });
+        let isDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+
+        renderer.domElement.addEventListener('mousedown', (e) => {
+            if (!state.isPlaying) return;
+            if (document.pointerLockElement !== renderer.domElement && renderer.domElement.requestPointerLock) {
+                try { renderer.domElement.requestPointerLock(); } catch (err) {}
+            }
+            isDragging = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            if (e.button === 0) {
+                handlePrimaryAction();
+            }
         });
 
-        // Mobile touch bindings
-        const bindTouch = (id, keyCode) => {
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!state.isPlaying) return;
+            const sens = 0.0022;
+            if (document.pointerLockElement === renderer.domElement) {
+                state.player.yaw -= e.movementX * sens;
+                state.player.pitch -= e.movementY * sens;
+            } else if (isDragging) {
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                state.player.yaw -= dx * sens * 1.6;
+                state.player.pitch -= dy * sens * 1.6;
+            }
+            state.player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, state.player.pitch));
+        });
+
+        const bindTouchHold = (id, keyCode) => {
             const el = document.getElementById(id);
             if (!el) return;
-            el.addEventListener('touchstart', (e) => { e.preventDefault(); state.keys[keyCode] = true; });
-            el.addEventListener('touchend', (e) => { e.preventDefault(); state.keys[keyCode] = false; });
+            el.addEventListener('touchstart', (e) => { e.preventDefault(); state.keys[keyCode] = true; }, { passive: false });
+            el.addEventListener('touchend', (e) => { e.preventDefault(); state.keys[keyCode] = false; }, { passive: false });
         };
-        bindTouch('mob-w', 'KeyW');
-        bindTouch('mob-s', 'KeyS');
-        bindTouch('mob-a', 'KeyA');
-        bindTouch('mob-d', 'KeyD');
-        bindTouch('mob-up', 'Space');
-        const mobAct = document.getElementById('mob-action');
-        if (mobAct) mobAct.addEventListener('touchstart', (e) => { e.preventDefault(); triggerPrimaryAction(); });
+        bindTouchHold('mob-w', 'KeyW');
+        bindTouchHold('mob-s', 'KeyS');
+        bindTouchHold('mob-a', 'KeyA');
+        bindTouchHold('mob-d', 'KeyD');
+        bindTouchHold('mob-up', 'Space');
+        const mobAction = document.getElementById('mob-action');
+        if (mobAction) {
+            mobAction.addEventListener('touchstart', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
+        }
 
-        // Window Resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // --- 10. MAIN SIMULATION & RENDER LOOP ---
         const clock = new THREE.Clock();
-        let hudTimer = 0;
 
         function animate() {
             requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
 
-            // Animate rising bubbles & plankton
-            const bPos = bubbleSystem.geometry.attributes.position.array;
-            for (let i = 0; i < bubbleCount; i++) {
-                bPos[i * 3 + 1] += dt * (1.2 + (i % 3) * 0.5);
-                if (bPos[i * 3 + 1] > 48) bPos[i * 3 + 1] = 0.5;
+            for (const f of fishes) {
+                f.userData.angle += f.userData.speed * 0.08 * dt;
+                f.position.x = f.userData.centerX + Math.cos(f.userData.angle) * f.userData.radius;
+                f.position.z = f.userData.centerZ + Math.sin(f.userData.angle) * f.userData.radius;
+                f.rotation.y = -f.userData.angle;
             }
-            bubbleSystem.geometry.attributes.position.needsUpdate = true;
 
-            // Animate Bioluminescent Fish
-            fishes.forEach((fish) => {
-                fish.userData.angle += fish.userData.turnSpeed * dt;
-                fish.position.x += Math.sin(fish.userData.angle) * fish.userData.speed * dt;
-                fish.position.z += Math.cos(fish.userData.angle) * fish.userData.speed * dt;
-                fish.rotation.y = fish.userData.angle;
-            });
+            for (const b of oxygenVents) {
+                b.position.y = b.userData.baseY + Math.sin(elapsed * 2.2 + b.userData.phase) * 0.55;
+            }
 
-            // Animate Chests Bobbing
-            lootChests.forEach((chest, idx) => {
-                if (!chest.userData.opened) {
-                    chest.position.y = 2.1 + Math.sin(elapsed * 2.5 + idx) * 0.25;
-                    chest.rotation.y += dt * 0.6;
+            for (const d of enemyDrones) {
+                d.position.y += Math.sin(elapsed * 2.5 + d.userData.phase) * 0.02;
+                d.lookAt(state.player.pos);
+            }
+
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                const p = projectiles[i];
+                p.position.addScaledVector(p.userData.vel, dt);
+                p.userData.life -= dt;
+
+                let hitSomething = false;
+                for (let j = enemyDrones.length - 1; j >= 0; j--) {
+                    const drone = enemyDrones[j];
+                    if (p.position.distanceTo(drone.position) < 2.2) {
+                        drone.userData.hp -= 30;
+                        sfx.playHit();
+                        hitSomething = true;
+                        if (drone.userData.hp <= 0) {
+                            worldDynamicGroup.remove(drone);
+                            enemyDrones.splice(j, 1);
+                            state.score += 200;
+                            state.materials.titanium += 20;
+                            showToast('⚡ רחפן-אויב הושמד בפולס! +200 ניקוד', 'purple');
+                            updateHUD();
+                        }
+                        break;
+                    }
                 }
-            });
+
+                if (hitSomething || p.userData.life <= 0) {
+                    scene.remove(p);
+                    projectiles.splice(i, 1);
+                }
+            }
 
             if (state.isPlaying) {
-                // Camera Orientation
-                camera.rotation.y = state.player.yaw;
-                camera.rotation.x = state.player.pitch;
+                const forward = new THREE.Vector3(-Math.sin(state.player.yaw), 0, -Math.cos(state.player.yaw));
+                const right = new THREE.Vector3(Math.cos(state.player.yaw), 0, -Math.sin(state.player.yaw));
+                const moveDir = new THREE.Vector3();
 
-                // Underwater Swimming Physics (Smooth momentum + drag)
-                const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
-                const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
-                const accel = new THREE.Vector3();
+                if (state.keys['KeyW'] || state.keys['ArrowUp']) moveDir.add(forward);
+                if (state.keys['KeyS'] || state.keys['ArrowDown']) moveDir.sub(forward);
+                if (state.keys['KeyD'] || state.keys['ArrowRight']) moveDir.add(right);
+                if (state.keys['KeyA'] || state.keys['ArrowLeft']) moveDir.sub(right);
+                if (state.keys['Space']) moveDir.y += 1;
+                if (state.keys['ControlLeft'] || state.keys['KeyC']) moveDir.y -= 1;
 
-                if (state.keys['KeyW'] || state.keys['ArrowUp']) accel.add(forward);
-                if (state.keys['KeyS'] || state.keys['ArrowDown']) accel.sub(forward);
-                if (state.keys['KeyD'] || state.keys['ArrowRight']) accel.add(right);
-                if (state.keys['KeyA'] || state.keys['ArrowLeft']) accel.sub(right);
-                if (state.keys['Space']) accel.y += 1;
-                if (state.keys['KeyC'] || state.keys['ControlLeft']) accel.y -= 1;
+                if (moveDir.lengthSq() > 0) moveDir.normalize();
 
-                const isTurbo = state.keys['ShiftLeft'] || state.keys['ShiftRight'];
-                const speedMult = isTurbo ? 34 : 20;
-
-                if (accel.lengthSq() > 0) {
-                    accel.normalize().multiplyScalar(speedMult * dt);
-                    state.player.vel.add(accel);
-                }
-
-                // Water resistance damping
-                state.player.vel.multiplyScalar(Math.pow(0.06, dt));
+                const speed = (state.keys['ShiftLeft'] || state.keys['ShiftRight']) ? 23 : 13.5;
+                state.player.vel.lerp(moveDir.multiplyScalar(speed), Math.min(1, dt * 8));
                 state.player.pos.addScaledVector(state.player.vel, dt);
 
-                // Keep player inside ocean boundaries
-                state.player.pos.y = Math.max(2.2, Math.min(54, state.player.pos.y));
                 state.player.pos.x = Math.max(-105, Math.min(105, state.player.pos.x));
                 state.player.pos.z = Math.max(-105, Math.min(105, state.player.pos.z));
+                const minFloorY = getFloorHeight(state.player.pos.x, state.player.pos.z) + 2.0;
+                if (state.player.pos.y < minFloorY) state.player.pos.y = minFloorY;
+                if (state.player.pos.y > 42) state.player.pos.y = 42;
 
                 camera.position.copy(state.player.pos);
+                camera.rotation.y = state.player.yaw;
+                camera.rotation.x = state.player.pitch;
                 playerLight.position.copy(state.player.pos);
 
-                // First-person tool gentle underwater sway
-                if (toolSwing > 0) {
-                    toolSwing = Math.max(0, toolSwing - dt * 5);
-                    toolGroup.rotation.x = -Math.sin(toolSwing * Math.PI) * 0.65;
+                if (swingAnim > 0) {
+                    swingAnim = Math.max(0, swingAnim - dt * 5.5);
+                    const angle = Math.sin(swingAnim * Math.PI) * 0.9;
+                    viewModelGroup.rotation.x = -angle;
+                    viewModelGroup.position.z = Math.sin(swingAnim * Math.PI) * 0.18;
                 } else {
-                    toolGroup.position.y = -0.38 + Math.sin(elapsed * 3) * 0.015;
+                    viewModelGroup.rotation.x = 0;
+                    viewModelGroup.position.z = 0;
                 }
 
-                // Update Fortnite Building Blueprint Hologram Position
                 if (state.activeSlot === 1 || state.activeSlot === 2) {
-                    const lookDir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-                    const targetPos = camera.position.clone().addScaledVector(lookDir, 6.5);
-                    // Snap to grid
-                    blueprintMesh.position.set(
-                        Math.round(targetPos.x / 2) * 2,
-                        Math.max(1.8, Math.round(targetPos.y / 2) * 2),
-                        Math.round(targetPos.z / 2) * 2
-                    );
-                    blueprintMesh.rotation.set(
-                        state.activeSlot === 2 ? -Math.PI / 4 : 0,
-                        state.buildRotation,
-                        0
-                    );
-                    const hasMats = (state.materials.coral + state.materials.stone + state.materials.titanium) >= 10;
-                    blueprintMesh.material = hasMats ? materialsLib.blueprintValid : materialsLib.blueprintInvalid;
+                    const bTransform = computeBuildTransform();
+                    blueprintMesh.visible = true;
+                    blueprintMesh.position.copy(bTransform.pos);
+                    blueprintMesh.rotation.order = 'YXZ';
+                    blueprintMesh.rotation.y = bTransform.rotY;
+                    blueprintMesh.rotation.x = bTransform.tiltX;
+                } else {
+                    blueprintMesh.visible = false;
                 }
 
-                // Interactive Crosshair Prompt Check
-                const promptEl = document.getElementById('interaction-prompt');
-                if (state.activeSlot === 0) {
-                    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-                    const hits = raycaster.intersectObjects(mineableObjects, false);
-                    if (hits.length > 0 && hits[0].distance <= 11) {
+                for (let i = oxygenVents.length - 1; i >= 0; i--) {
+                    const bub = oxygenVents[i];
+                    if (state.player.pos.distanceTo(bub.position) < 2.8) {
+                        state.oxygen = Math.min(100, state.oxygen + 28);
+                        state.score += 15;
+                        sfx.playBubble();
+                        showToast('🫧 בועת חמצן נאספה! +28% O₂', 'cyan');
+                        worldDynamicGroup.remove(bub);
+                        oxygenVents.splice(i, 1);
+                        updateHUD();
+                    }
+                }
+
+                state.oxygen -= dt * 1.45;
+                if (state.oxygen <= 0) {
+                    state.oxygen = 0;
+                    state.hp -= dt * 6;
+                    if (state.hp <= 0) {
+                        state.hp = 100;
+                        state.oxygen = 100;
+                        state.player.pos.set(0, 14, 24);
+                        showToast('🛟 חליפת הצלילה חולצה! חמצן ובריאות אופסו.', 'rose');
+                    }
+                }
+
+                raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+                const hits = raycaster.intersectObjects(mineableObjects, false);
+                if (hits.length > 0 && hits[0].distance <= 9.5) {
+                    const obj = hits[0].object;
+                    if (obj.userData.type === 'chest' && !obj.userData.opened) {
+                        promptIcon.textContent = '📦';
+                        promptText.textContent = '[קליק שמאלי] פתח תיבת שלל תת-ימית';
                         promptEl.classList.remove('hidden');
-                        const obj = hits[0].object;
-                        if (obj.parentChest && !obj.parentChest.userData.opened) {
-                            document.getElementById('prompt-icon').textContent = '📦';
-                            document.getElementById('prompt-text').textContent = '[קליק שמאלי] פתח תיבת שלל אגדית';
-                        } else {
-                            document.getElementById('prompt-icon').textContent = '⛏️';
-                            document.getElementById('prompt-text').textContent = '[קליק שמאלי] כרה בלוק משאבים';
-                        }
+                    } else if (obj.userData.droneRoot) {
+                        promptIcon.textContent = '⚡';
+                        promptText.textContent = '[קליק שמאלי] תקוף רחפן-אויב';
+                        promptEl.classList.remove('hidden');
+                    } else if (obj.userData.type === 'voxel') {
+                        promptIcon.textContent = '⛏️';
+                        promptText.textContent = '[קליק שמאלי] כרה בלוק משאבים';
+                        promptEl.classList.remove('hidden');
                     } else {
                         promptEl.classList.add('hidden');
                     }
@@ -1246,125 +1322,13 @@
                     promptEl.classList.add('hidden');
                 }
 
-                // Subnautica Oxygen Drain & Thermal Vent Recharge
-                let nearVent = false;
-                for (const vent of oxygenVents) {
-                    if (state.player.pos.distanceTo(vent.position) < 7.5) {
-                        nearVent = true;
-                        break;
-                    }
-                }
-
-                if (nearVent || state.player.pos.y > 50) {
-                    if (state.oxygen < 100) {
-                        state.oxygen = Math.min(100, state.oxygen + dt * 22);
-                        if (Math.random() < 0.06) sfx.playBubble();
-                    }
-                } else {
-                    state.oxygen = Math.max(0, state.oxygen - dt * (isTurbo ? 2.4 : 1.1));
-                    if (state.oxygen <= 0) {
-                        state.hp = Math.max(0, state.hp - dt * 6);
-                    }
-                }
-
-                // Enemy Drones AI Patrol & Combat
-                for (let i = enemyDrones.length - 1; i >= 0; i--) {
-                    const d = enemyDrones[i];
-                    d.userData.phase += dt * 1.4;
-                    d.position.x = d.userData.origin.x + Math.sin(d.userData.phase) * 9;
-                    d.position.z = d.userData.origin.z + Math.cos(d.userData.phase) * 9;
-                    d.lookAt(state.player.pos);
-
-                    const dist = d.position.distanceTo(state.player.pos);
-                    if (dist < 32) {
-                        d.userData.cooldown -= dt;
-                        if (d.userData.cooldown <= 0) {
-                            d.userData.cooldown = 2.6;
-                            const shotDir = state.player.pos.clone().sub(d.position).normalize();
-                            const enemyBolt = new THREE.Mesh(
-                                new THREE.SphereGeometry(0.28, 8, 8),
-                                new THREE.MeshBasicMaterial({ color: 0xf43f5e })
-                            );
-                            enemyBolt.position.copy(d.position).addScaledVector(shotDir, 1.8);
-                            enemyBolt.userData = { vel: shotDir.multiplyScalar(28), life: 2.2, isPlayer: false };
-                            scene.add(enemyBolt);
-                            projectiles.push(enemyBolt);
-                        }
-                    }
-                }
-
-                // Projectiles Update & Hit Detection
-                for (let i = projectiles.length - 1; i >= 0; i--) {
-                    const p = projectiles[i];
-                    p.position.addScaledVector(p.userData.vel, dt);
-                    p.userData.life -= dt;
-
-                    let removeBolt = p.userData.life <= 0;
-
-                    if (p.userData.isPlayer) {
-                        for (let j = enemyDrones.length - 1; j >= 0; j--) {
-                            const drone = enemyDrones[j];
-                            if (p.position.distanceTo(drone.position) < 2.2) {
-                                drone.userData.hp -= 25;
-                                sfx.playMine();
-                                removeBolt = true;
-                                if (drone.userData.hp <= 0) {
-                                    scene.remove(drone);
-                                    enemyDrones.splice(j, 1);
-                                    state.score += 300;
-                                    state.materials.titanium += 25;
-                                    sfx.playChest();
-                                    showToast('💥 רחפן אויב הושמד! +300 נק׳ +25 טיטניום', 'border-purple-400 text-purple-200');
-                                    // Respawn new drone elsewhere to keep action alive
-                                    spawnDrone((Math.random() - 0.5) * 90, 12 + Math.random() * 10, (Math.random() - 0.5) * 90);
-                                }
-                                break;
-                            }
-                        }
-                    } else {
-                        // Enemy shot hitting player
-                        if (p.position.distanceTo(state.player.pos) < 1.6) {
-                            removeBolt = true;
-                            sfx.playHit();
-                            if (state.shield > 0) {
-                                state.shield = Math.max(0, state.shield - 12);
-                            } else {
-                                state.hp = Math.max(0, state.hp - 12);
-                            }
-                        }
-                    }
-
-                    if (removeBolt) {
-                        scene.remove(p);
-                        projectiles.splice(i, 1);
-                    }
-                }
-
-                // Respawn player if suit breached
-                if (state.hp <= 0) {
-                    state.hp = 100;
-                    state.shield = 50;
-                    state.oxygen = 100;
-                    state.player.pos.set(0, 18, 24);
-                    showToast('🔄 חליפת הצלילה שוחזרה בנקודת ההתחלה!', 'border-cyan-400 text-white');
-                }
-
-                // Periodic HUD refresh
-                hudTimer += dt;
-                if (hudTimer >= 0.1) {
-                    hudTimer = 0;
-                    updateHUD();
-                }
+                updateHUD();
             }
 
             renderer.render(scene, camera);
         }
 
-        // Start animation loop on window load
-        window.onload = function () {
-            updateHUD();
-            animate();
-        };
+        animate();
     </script>
 </body>
 </html>
